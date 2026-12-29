@@ -1,0 +1,95 @@
+/**
+ * @license
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/**
+ * PART 1 — FOR HUMANS: Live metrics grid: stored logs, errors/crashes, memory warnings and live heap.
+ * PART 2 — FOR AI / DEVELOPERS: `DiagnosticsMetricsCard` moved verbatim out of `DiagnosticsAndSupportPanel`; it takes
+ * a `Pick<DiagnosticsBindings, …>` slice of the panel's bindings and renders only.
+ */
+
+import {
+  formatByteSizePure,
+} from '../../domain/imageOptimizationSpec';
+
+import type { DiagnosticsBindings } from './useDiagnosticsBindings';
+
+const CARD = 'p-2.5 rounded-xl bg-[var(--workspace-canvas)] border border-[var(--workspace-border)]';
+const MUTED_XS = 'text-[11px] text-[var(--workspace-muted)]';
+
+type DiagnosticsMetricsCardProps = Pick<
+  DiagnosticsBindings,
+  | 'config'
+  | 'currentHeapLimit'
+  | 'currentHeapPct'
+  | 'currentHeapUsed'
+  | 'entries'
+  | 'errorEntriesCount'
+  | 'summary'
+>;
+
+export function DiagnosticsMetricsCard(props: DiagnosticsMetricsCardProps) {
+  const {
+    config,
+    currentHeapLimit,
+    currentHeapPct,
+    currentHeapUsed,
+    entries,
+    errorEntriesCount,
+    summary,
+  } = props;
+
+  return (
+    <>
+          {/* Live Metrics & Retention Controls */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+        <div className={CARD}>
+          <div className={MUTED_XS}>Stored Logs</div>
+          <div className="font-mono font-semibold tabular-nums mt-0.5">{entries.length}</div>
+          <div className="text-[10px] text-[var(--workspace-muted)] mt-0.5">
+            of 500 cap · {config.retentionDays}-day window
+          </div>
+        </div>
+        <div className={CARD}>
+          <div className={MUTED_XS}>Errors / Crashes</div>
+          <div
+            className={`font-mono font-semibold tabular-nums mt-0.5 ${
+              errorEntriesCount > 0 ? 'text-[var(--workspace-danger)]' : ''
+            }`}
+          >
+            {errorEntriesCount}
+          </div>
+        </div>
+        <div className={CARD}>
+          <div className={MUTED_XS}>Memory Alerts</div>
+          <div
+            className={`font-mono font-semibold tabular-nums mt-0.5 ${
+              (summary?.memoryWarningCount || 0) > 0 ? 'text-[var(--workspace-terracotta)]' : ''
+            }`}
+          >
+            {summary?.memoryWarningCount ?? 0}
+          </div>
+        </div>
+        <div className={CARD}>
+          <div className={MUTED_XS}>JS Heap RAM</div>
+          <div className="font-mono font-semibold tabular-nums mt-0.5 truncate">
+            {currentHeapUsed !== null && currentHeapUsed !== undefined
+              ? `${formatByteSizePure(currentHeapUsed)}${
+                  currentHeapPct !== null && currentHeapPct !== undefined
+                    ? ` (${currentHeapPct}%)`
+                    : ''
+                }`
+              : 'OS Managed'}
+          </div>
+          {currentHeapLimit !== null && currentHeapLimit !== undefined && (
+            <div className="text-[10px] font-mono text-[var(--workspace-muted)] truncate">
+              Limit: {formatByteSizePure(currentHeapLimit)}
+            </div>
+          )}
+        </div>
+      </div>
+
+    </>
+  );
+}
