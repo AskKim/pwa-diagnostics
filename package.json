@@ -1,6 +1,6 @@
 {
   "name": "@askkim/pwa-diagnostics",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "private": false,
   "description": "Generic offline-PWA diagnostics, recovery, storage forecast, scoped cache reset, rescue bundle, safe mode, and attachment photo pruner panels for React/TypeScript PWAs.",
   "license": "AGPL-3.0-or-later",

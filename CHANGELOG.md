@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.3 (2026-12-29)
+
+- Remove remaining domain terms and rename storage keys to generic pwa.* prefix.
+
 ## 0.1.0-alpha.2 (2026-12-29)
 
 - Generalized `StorageForecastCard` and `DiagnosticsPhotoPrunerCard` to use generic group/record labels.
