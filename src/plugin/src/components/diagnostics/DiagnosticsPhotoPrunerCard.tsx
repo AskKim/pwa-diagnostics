@@ -79,7 +79,7 @@ export function DiagnosticsPhotoPrunerCard(props: DiagnosticsPhotoPrunerCardProp
                 <span>Photo Storage &amp; Orphan Attachment Pruner</span>
               </div>
               <p className="text-[11px] text-[var(--workspace-muted)] mt-0.5">
-                Audits per-species photo byte usage, cleans orphan images left by deleted animals,
+                Audits per-group photo byte usage, cleans orphan images left by deleted records,
                 re-compresses oversized photos under your active preset, or compacts full-res
                 copies down to crisp thumbnails.
               </p>
@@ -136,28 +136,28 @@ export function DiagnosticsPhotoPrunerCard(props: DiagnosticsPhotoPrunerCardProp
                 </div>
               </div>
 
-              {photoFootprint.speciesBreakdown.length > 0 && (
+              {(photoFootprint.groupBreakdown ?? photoFootprint.speciesBreakdown).length > 0 && (
                 <div className="rounded-lg bg-[var(--workspace-surface)] border border-[var(--workspace-border)] overflow-hidden">
                   <div className="px-3 py-1.5 border-b border-[var(--workspace-border)] text-[11px] font-semibold text-[var(--workspace-muted)]">
-                    Per-Species Photo Breakdown
+                    Per-Group Photo Breakdown
                   </div>
                   <div
                     role="region"
                     tabIndex={0}
-                    aria-label="Per-species photo breakdown"
+                    aria-label="Per-group photo breakdown"
                     className="divide-y divide-[var(--workspace-border)] max-h-40 overflow-y-auto text-[11px] scrollbar-themed"
                   >
-                    {photoFootprint.speciesBreakdown.map((sp) => (
+                    {(photoFootprint.groupBreakdown ?? photoFootprint.speciesBreakdown).map((grp) => (
                       <div
-                        key={sp.species}
+                        key={grp.label ?? grp.species}
                         className="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2"
                       >
-                        <span className={INK_MED}>{sp.species}</span>
+                        <span className={INK_MED}>{grp.label ?? grp.species}</span>
                         <span className="font-mono text-[var(--workspace-muted)] tabular-nums">
-                          {sp.photoCount} photo{sp.photoCount === 1 ? '' : 's'} ·{' '}
-                          {formatByteSizePure(sp.storedBytes)}
-                          {sp.orphanCount > 0 ? ` · ${sp.orphanCount} orphan` : ''}
-                          {sp.oversizedCount > 0 ? ` · ${sp.oversizedCount} oversized` : ''}
+                          {grp.photoCount} photo{grp.photoCount === 1 ? '' : 's'} ·{' '}
+                          {formatByteSizePure(grp.storedBytes)}
+                          {grp.orphanCount > 0 ? ` · ${grp.orphanCount} orphan` : ''}
+                          {grp.oversizedCount > 0 ? ` · ${grp.oversizedCount} oversized` : ''}
                         </span>
                       </div>
                     ))}
@@ -246,7 +246,7 @@ export function DiagnosticsPhotoPrunerCard(props: DiagnosticsPhotoPrunerCardProp
                 >
                   <p className={INK_MED}>
                     A Backup Copy will be saved automatically first. Full-resolution image
-                    payloads will be replaced with their crisp thumbnails while keeping every animal
+                    payloads will be replaced with their crisp thumbnails while keeping every record
                     photo entry and caption intact (~
                     {formatByteSizePure(photoFootprint.estimatedReclaimableFullResBytes)}{' '}
                     reclaimable).

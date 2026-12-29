@@ -7,12 +7,19 @@
  * Only types cross the boundary, so no host module is loaded at runtime.
  */
 
-import type { AnimalPhoto } from '../../domain/models';
 import type { StorageProtectionStatus } from '../../app/ports/storageProtection';
+
+/** Generic stored attachment entry accepted by StorageForecastCard. */
+export interface StorageForecastPhotoEntry {
+  readonly group?: string | null;
+  /** Legacy alias kept for drop-in compatibility with livestock hosts. */
+  readonly species?: string | null;
+  readonly storedBytes?: number | null;
+}
 
 export interface StorageForecastCardProps {
   readonly storageStatus: StorageProtectionStatus | null;
-  readonly allPhotos: readonly AnimalPhoto[];
+  readonly allPhotos: readonly StorageForecastPhotoEntry[];
   readonly totalStoredPhotoBytes: number;
   readonly totalWorkspaceRecords: number;
   readonly onOpenImportExportHub?: (section?: 'backup') => void;

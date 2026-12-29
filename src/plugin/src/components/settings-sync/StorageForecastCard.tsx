@@ -27,11 +27,16 @@ import { formatByteSizePure } from '../../domain/imageOptimizationSpec';
 import { nowIsoUtc } from '../../domain/models';
 import { getSafeLocalStorage } from '../../app/ports/storageProbes';
 import { routeHrefFor } from '@domain/routePaths';
-import type { AnimalPhoto } from '../../domain/models';
 import { CLASSES } from './settingsClasses';
-import type { StorageForecastCardProps } from './StorageForecastCardPluginProps';
+import type {
+  StorageForecastCardProps,
+  StorageForecastPhotoEntry,
+} from './StorageForecastCardPluginProps';
 
-export type { StorageForecastCardProps } from './StorageForecastCardPluginProps';
+export type {
+  StorageForecastCardProps,
+  StorageForecastPhotoEntry,
+} from './StorageForecastCardPluginProps';
 
 const STORAGE_FORECAST_SAMPLES_KEY = 'pedigree.storageForecast.samples.v1';
 
@@ -59,22 +64,22 @@ function writeForecastSamples(samples: readonly StorageForecastSample[]): void {
 }
 
 function buildContributorItems(
-  allPhotos: readonly AnimalPhoto[],
+  allPhotos: readonly StorageForecastPhotoEntry[],
   totalWorkspaceRecords: number,
   totalStoredPhotoBytes: number,
   usageBytes: number | null
 ): StorageContributorItem[] {
-  const bySpecies = new Map<string, { label: string; bytes: number; count: number }>();
+  const byGroup = new Map<string, { label: string; bytes: number; count: number }>();
   for (const photo of allPhotos) {
-    const species = (photo.species || 'Unspecified').trim() || 'Unspecified';
-    const key = species.toLowerCase();
-    const bucket = bySpecies.get(key) ?? { label: species, bytes: 0, count: 0 };
+    const groupLabel = (photo.group || photo.species || 'Unspecified').trim() || 'Unspecified';
+    const key = groupLabel.toLowerCase();
+    const bucket = byGroup.get(key) ?? { label: groupLabel, bytes: 0, count: 0 };
     bucket.bytes += Math.max(0, Number(photo.storedBytes) || 0);
     bucket.count += 1;
-    bySpecies.set(key, bucket);
+    byGroup.set(key, bucket);
   }
 
-  const items: StorageContributorItem[] = Array.from(bySpecies.entries()).map(([key, bucket]) => ({
+  const items: StorageContributorItem[] = Array.from(byGroup.entries()).map(([key, bucket]) => ({
     id: `photo-${key}`,
     label: `Photos · ${bucket.label} (${bucket.count})`,
     bytes: bucket.bytes,
