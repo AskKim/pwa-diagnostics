@@ -214,7 +214,7 @@ export function ScopedCacheResetPanel({
     const cachesLeft = current.skipped.length + (current.matching.length - cachesCleared);
     const workersLeft =
       current.outOfWorkers.length + (current.inScopeWorkers.length - workersUnregistered);
-    const message = `Cleared ${cachesCleared} app cache(s) and unregistered ${workersUnregistered} service worker(s). Left ${cachesLeft} cache(s) and ${workersLeft} service worker(s) untouched. Herd records, photos and browser database data were not changed.`;
+    const message = `Cleared ${cachesCleared} app cache(s) and unregistered ${workersUnregistered} service worker(s). Left ${cachesLeft} cache(s) and ${workersLeft} service worker(s) untouched. Saved records, photos and browser database data were not changed.`;
 
     if (mountedRef.current) {
       setStatusMessage(message);
@@ -265,7 +265,7 @@ export function ScopedCacheResetPanel({
         </div>
         <p className="text-[11px] text-[var(--workspace-muted)] leading-relaxed">
           Shows which browser app-shell caches and service workers belong to this deployment path.
-          Only matching items clear; sibling deployments, herd records and photos stay untouched.
+          Only matching items clear; sibling deployments, saved records and photos stay untouched.
         </p>
       </div>
 
@@ -364,7 +364,7 @@ export function ScopedCacheResetPanel({
                 Clear {pending.matching.length} matching app cache(s) and unregister{' '}
                 {pending.inScopeWorkers.length} service worker(s) for {scopeUrl || 'this deployment'}?{' '}
                 {pending.skipped.length} other cache(s) and {pending.outOfWorkers.length}{' '}
-                other-scope service worker(s) stay. Herd records, photos and browser database data are
+                other-scope service worker(s) stay. Saved records, photos and browser database data are
                 not touched.
               </p>
               <div className="flex flex-wrap items-center gap-2">

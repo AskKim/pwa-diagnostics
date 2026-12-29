@@ -75,8 +75,8 @@ function cacheNameMatchesScope(cacheName: string, scope: ScopeIdentity): boolean
  * Splits browser cache names into those that belong to this deployment and those to leave alone.
  *
  * `appScopePrefix` may be a path prefix such as `/A3-5/` or a full origin-plus-path URL. Matching
- * uses a path boundary, so `/A3-5/` never matches `/A3-50/` and `/Pedigree/` never matches
- * `/Pedigree-dev/`. Input order is preserved in both lists.
+ * uses a path boundary, so `/A3-5/` never matches `/A3-50/` and `/MyApp/` never matches
+ * `/MyApp-dev/`. Input order is preserved in both lists.
  */
 export function partitionCachesForDeployment(
   cacheNames: readonly string[],
@@ -99,7 +99,7 @@ export function partitionCachesForDeployment(
  * True only when a service worker registration's scope belongs to this app's deployment.
  *
  * The origin must match exactly. The pathname check uses a prefix boundary, so a worker scoped to
- * `/app-2/` or `/Pedigree-dev/` is never treated as belonging to `/app/` or `/Pedigree/`.
+ * `/app-2/` or `/MyApp-dev/` is never treated as belonging to `/app/` or `/MyApp/`.
  */
 export function isServiceWorkerInScope(swScopeUrl: string, appScopeUrl: string): boolean {
   try {

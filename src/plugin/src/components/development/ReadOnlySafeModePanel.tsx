@@ -19,7 +19,7 @@ import {
 } from '../../app/moduleHiderIds';
 
 const MODULE_ID = 'read-only-safe-mode';
-const REASON_KEY = 'pedigree.readOnlySafeMode.reason.v1';
+const REASON_KEY = 'pwa.readOnlySafeMode.reason.v1';
 const BUTTON_CLASS = 'min-h-11 min-w-11 border-2 border-black bg-white px-3 py-2';
 
 export function ReadOnlySafeModePanel() {

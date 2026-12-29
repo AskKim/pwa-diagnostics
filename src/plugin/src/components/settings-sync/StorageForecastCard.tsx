@@ -38,7 +38,7 @@ export type {
   StorageForecastPhotoEntry,
 } from './StorageForecastCardPluginProps';
 
-const STORAGE_FORECAST_SAMPLES_KEY = 'pedigree.storageForecast.samples.v1';
+const STORAGE_FORECAST_SAMPLES_KEY = 'pwa.storageForecast.samples.v1';
 
 function readForecastSamples(): StorageForecastSample[] {
   const ls = getSafeLocalStorage();
