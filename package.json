@@ -1,6 +1,6 @@
 {
   "name": "@askkim/pwa-diagnostics",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "private": false,
   "description": "Generic offline-PWA diagnostics, recovery, storage forecast, scoped cache reset, rescue bundle, safe mode, and attachment photo pruner panels for React/TypeScript PWAs.",
   "license": "AGPL-3.0-or-later",
@@ -25,7 +25,15 @@
       "types": "./dist/pluginManifest.d.ts",
       "import": "./dist/pluginManifest.js"
     },
-    "./source/*": "./src/plugin/*"
+    "./source/*": "./src/plugin/*",
+    "./scopedCacheFilter": {
+      "types": "./src/scopedCacheFilter.ts",
+      "import": "./src/scopedCacheFilter.ts"
+    },
+    "./ScopedCacheResetPanel": {
+      "types": "./src/ScopedCacheResetPanel.tsx",
+      "import": "./src/ScopedCacheResetPanel.tsx"
+    }
   },
   "files": [
     "dist",
