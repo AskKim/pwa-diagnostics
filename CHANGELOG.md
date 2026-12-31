@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.6
+
+- Added clean named subpath exports: `./ScopedCacheResetPanelPluginProps`.
+
 ## 0.1.0-alpha.3 (2026-12-29)
 
 - Remove remaining domain terms and rename storage keys to generic pwa.* prefix.

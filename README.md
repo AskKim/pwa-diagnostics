@@ -2,7 +2,7 @@
 
 Generic offline-PWA diagnostics, storage forecast, scoped cache reset, rescue bundle, safe mode, capability matrix, and attachment photo pruner panels for React + TypeScript PWAs.
 
-- **Version:** `0.1.0-alpha.3` (Alpha V1)
+- **Version:** `0.1.0-alpha.6` (Alpha V1)
 - **License:** `AGPL-3.0-or-later` (dual-licensed with `Apache-2.0`; see `NOTICE`)
 - **Included modules:** `scoped-cache-reset`, `storage-forecast`, `rescue-bundle`, `read-only-safe-mode`, live diagnostics cards (`LogViewer`, `Metrics`, `Retention`, `Storage`, `PhotoPruner`), `CapabilityMatrix`, `HostTelemetryStrip`, `runtimeBrowserMatrix`, plus pure helpers `scopedCacheFilter.ts` and `storageForecast.ts` (17 source files under `src/plugin/`)
 
