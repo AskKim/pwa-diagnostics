@@ -4,7 +4,7 @@
  *
  * PART 1 — FOR HUMANS: The one-tap Rescue Bundle controls on the Developer page and the quiet link
  * in Backup Copies. One button gathers the diagnostics, error logs, database image, JSON mirror,
- * rolling safety copies and storage lane summary into one zip for a helper.
+ * rolling safety copies and storage lane summary into one zip you can save or share.
  * PART 2 — FOR AI / DEVELOPERS:
  *
  * Host-agnostic RescueBundlePanel and RescueBundleLink components. Zero host imports; the host app
@@ -59,7 +59,7 @@ function useRescueBundleDownload(
       setResult(built);
     } catch {
       setError(
-        'The Rescue Bundle could not be made. Try again, or download the error logs from Logs & Support.'
+        'The Rescue Bundle could not be made. Try again, or save the Self-Check Report.'
       );
     } finally {
       setBusy(false);
@@ -214,7 +214,7 @@ export function RescueBundleLink({
         ) : (
           <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         )}
-        {busy ? 'Assembling Rescue Bundle...' : 'Download Rescue Bundle for a helper'}
+        {busy ? 'Assembling Rescue Bundle...' : 'Save Troubleshooting Pack'}
       </button>
       <div role="status" aria-live="polite" className="space-y-1.5">
         {error && (

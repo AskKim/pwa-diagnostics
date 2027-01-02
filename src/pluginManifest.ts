@@ -20,7 +20,7 @@ export interface PluginPackageManifest {
 
 export const PLUGIN_MANIFEST: PluginPackageManifest = Object.freeze({
   packageName: '@askkim/pwa-diagnostics',
-  version: '0.1.0-alpha.6',
+  version: '0.1.0-alpha.7',
   moduleId: 'pwa-diagnostics',
   kind: 'panel',
   title: 'PWA Diagnostics, Storage & Recovery Plugin',

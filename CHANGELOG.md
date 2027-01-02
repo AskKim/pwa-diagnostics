@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.7
+
+- Plain self-check report and troubleshooting pack wording in the Rescue Bundle panel.
+
 ## 0.1.0-alpha.6
 
 - Added clean named subpath exports: `./ScopedCacheResetPanelPluginProps`.
